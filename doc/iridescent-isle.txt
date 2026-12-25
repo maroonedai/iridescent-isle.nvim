@@ -1,0 +1,63 @@
+*iridescent-isle.txt*  A dark and light colorscheme for Neovim
+
+==============================================================================
+CONTENTS                                                     *iridescent-isle*
+
+    1. Requirements ................. |iridescent-isle-requirements|
+    2. Usage ........................ |iridescent-isle-usage|
+    3. Plugins ...................... |iridescent-isle-plugins|
+    4. Customization ................ |iridescent-isle-customization|
+
+==============================================================================
+1. REQUIREMENTS                                 *iridescent-isle-requirements*
+
+Neovim 0.8 or newer and a terminal with true color support.
+
+Neovim 0.10+ turns on 'termguicolors' by itself in terminals that support it.
+On older versions, set it before loading the theme: >lua
+
+    vim.o.termguicolors = true
+<
+==============================================================================
+2. USAGE                                               *iridescent-isle-usage*
+>lua
+    vim.cmd.colorscheme('iridescent-isle')
+<
+Pick a variant with 'background'. The colors update right away. >lua
+
+    vim.o.background = 'dark' -- Midnight
+    vim.o.background = 'light' -- Bone
+<
+==============================================================================
+3. PLUGINS                                           *iridescent-isle-plugins*
+
+Dedicated highlights: neo-tree.nvim, neotest, nvim-coverage, markview.nvim and
+nvim-notify.
+
+Plugins that link to Neovim's standard |highlight-groups| pick up the colors
+too, including telescope.nvim, gitsigns.nvim and which-key.nvim. For
+lualine.nvim, use `theme = 'auto'`.
+
+==============================================================================
+4. CUSTOMIZATION                               *iridescent-isle-customization*
+
+Override any highlight group from a |ColorScheme| autocommand. Register it
+before you load the theme, and it will also apply each time you switch
+variant. >lua
+
+    vim.api.nvim_create_autocmd('ColorScheme', {
+      pattern = 'iridescent-isle',
+      callback = function()
+        -- `:highlight` changes only the attributes you name
+        vim.cmd.highlight('Normal guibg=NONE') -- transparent background
+        vim.cmd.highlight('Comment gui=NONE') -- no italic comments
+        -- `nvim_set_hl` replaces the whole group
+        vim.api.nvim_set_hl(0, 'WinSeparator', { link = 'NonText' })
+      end,
+    })
+
+    vim.cmd.colorscheme('iridescent-isle')
+<
+Use |:Inspect| (Neovim 0.9+) to see which groups apply under the cursor.
+
+ vim:tw=78:ts=8:ft=help:norl:

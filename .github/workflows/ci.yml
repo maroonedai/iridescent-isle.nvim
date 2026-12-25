@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  stylua:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: JohnnyMorganz/stylua-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: v2.1.0
+          args: --check .
+
+  load:
+    name: load (${{ matrix.neovim }}, ${{ matrix.background }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        neovim: [v0.8.3, stable, nightly]
+        background: [dark, light]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: ${{ matrix.neovim }}
+      - name: Load the colorscheme
+        run: |
+          nvim --clean --headless --cmd 'set rtp^=.' \
+            '+set termguicolors background=${{ matrix.background }}' \
+            "+lua local ok, err = pcall(vim.cmd.colorscheme, 'iridescent-isle') if not ok then print(err) vim.cmd.cquit() end" \
+            +qa
