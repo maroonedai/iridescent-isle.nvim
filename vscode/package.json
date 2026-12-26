@@ -1,0 +1,50 @@
+{
+  "name": "iridescent-isle",
+  "displayName": "Iridescent Isle",
+  "description": "Violet accents over near-black Midnight or warm Bone. The marooned.ai palette for VS Code.",
+  "version": "0.1.0",
+  "publisher": "maroonedai",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0A0A0C",
+    "theme": "dark"
+  },
+  "homepage": "https://www.marooned.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maroonedai/iridescent-isle.nvim.git",
+    "directory": "vscode"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "light",
+    "violet"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "id": "Iridescent Isle Midnight",
+        "label": "Iridescent Isle Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./themes/midnight.json"
+      },
+      {
+        "id": "Iridescent Isle Bone",
+        "label": "Iridescent Isle Bone",
+        "uiTheme": "vs",
+        "path": "./themes/bone.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "node ../build.mjs && node ../check.mjs"
+  }
+}

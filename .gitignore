@@ -1,1 +1,8 @@
 /doc/tags
+/vscode/themes/
+/jetbrains/themes/
+/node_modules/
+*.vsix
+*.jar
+*.pem
+*.crt
