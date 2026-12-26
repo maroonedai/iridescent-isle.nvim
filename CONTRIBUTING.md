@@ -16,6 +16,7 @@ Requires Node.js 22 or newer.
 ```sh
 node build.mjs # writes every theme
 node check.mjs # fails if the palettes differ or text is below 4.5:1 contrast
+node --test cli.test.mjs # checks the npx installer
 (cd vscode && npx @vscode/vsce package) # builds and checks, then writes the .vsix
 (cd jetbrains && zip -r iridescent-isle.jar META-INF themes) # after a build
 ```
@@ -28,6 +29,8 @@ To try the Claude Code themes, run `claude --plugin-dir claude-code`.
 
 **Claude Code:** raise the version in `claude-code/.claude-plugin/plugin.json` and merge to `main`.
 
+
+**npx installer:** raise the version in `package.json`, merge to `main`, then run `npm publish`.
 
 **VS Code and JetBrains:** raise the version in `vscode/package.json` and `jetbrains/META-INF/plugin.xml`, add notes to `vscode/CHANGELOG.md` and `<change-notes>`, then package both as above.
 
