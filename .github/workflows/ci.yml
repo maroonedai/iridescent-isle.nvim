@@ -39,3 +39,27 @@ jobs:
             '+set termguicolors background=${{ matrix.background }}' \
             "+lua local ok, err = pcall(vim.cmd.colorscheme, 'iridescent-isle') if not ok then print(err) vim.cmd.cquit() end" \
             +qa
+
+  vscode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Build, check and package
+        working-directory: vscode
+        run: npx --yes @vscode/vsce@4 package
+
+  jetbrains:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Build and check
+        run: node build.mjs && node check.mjs
+      - name: Package
+        working-directory: jetbrains
+        run: zip -r iridescent-isle.jar META-INF themes

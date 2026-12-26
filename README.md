@@ -1,7 +1,7 @@
 <h1 align="center">
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
-  <img src="assets/banner-dark.png" alt="Iridescent Isle: a dark and light colorscheme for Neovim">
+  <img src="assets/banner-dark.png" alt="Iridescent Isle: a dark and light theme for Neovim, VS Code and JetBrains">
 </picture>
 </h1>
 
@@ -14,13 +14,13 @@
 
 <p align="center">
   <a href="#installation">Installation</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="#plugins">Plugins</a> ·
+  <a href="#usage-in-neovim">Usage</a> ·
+  <a href="#neovim-plugins">Plugins</a> ·
   <a href="#palette">Palette</a> ·
-  <a href="#customization">Customization</a>
+  <a href="#customization-in-neovim">Customization</a>
 </p>
 
-Iridescent Isle is built on the [marooned.ai](https://www.marooned.ai) palette: violet accents over near-black **Midnight** or warm **Bone**.
+Iridescent Isle is a theme for Neovim, VS Code and JetBrains IDEs, built on the [marooned.ai](https://www.marooned.ai) palette: violet accents over near-black **Midnight** or warm **Bone**.
 
 ### Midnight
 
@@ -32,12 +32,14 @@ Iridescent Isle is built on the [marooned.ai](https://www.marooned.ai) palette: 
 
 ## Features
 
-- **Two variants, one name.** The theme follows `background`, so switching between dark and light is a single option.
+- **Two variants, one theme.** Switching between dark and light is one setting: `background` in Neovim, the theme picker in VS Code and JetBrains.
 - **Readable in both.** Every text and syntax color has a contrast ratio of at least 4.5:1 against the editor background. Only line numbers and other non-text are fainter.
-- **Covers the whole editor.** Treesitter, LSP semantic tokens, diagnostics, diffs, spelling and the built-in terminal.
-- **Nothing to configure.** One Lua file with no dependencies and no `setup()` call.
+- **Covers the whole editor.** Syntax, semantic tokens, diagnostics, diffs and the built-in terminal, plus the full window in VS Code and JetBrains.
+- **Nothing to configure.** In Neovim it is one Lua file with no dependencies and no `setup()` call.
 
 ## Installation
+
+### Neovim
 
 Requires Neovim 0.8 or newer and a terminal with true color support.
 
@@ -81,7 +83,25 @@ Plug 'maroonedai/iridescent-isle.nvim'
 
 </details>
 
-## Usage
+### VS Code
+
+Not on the Marketplace yet. [Build the package](CONTRIBUTING.md#vs-code-and-jetbrains), then choose **Install from VSIX…** in the Extensions view's menu. Run **Preferences: Color Theme** to pick a variant.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/vscode-bone.png">
+  <img src="assets/vscode-midnight.png" alt="Python code in VS Code">
+</picture>
+
+### JetBrains IDEs
+
+Requires version 2025.3 or newer. Not on the Marketplace yet. [Build the package](CONTRIBUTING.md#vs-code-and-jetbrains), then choose **Settings | Plugins | ⚙ | Install Plugin from Disk…**. Pick a variant in **Settings | Appearance & Behavior | Appearance**.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/jetbrains-bone.png">
+  <img src="assets/jetbrains-midnight.png" alt="Java code in IntelliJ IDEA">
+</picture>
+
+## Usage in Neovim
 
 ```lua
 vim.cmd.colorscheme('iridescent-isle')
@@ -102,7 +122,7 @@ vim.o.termguicolors = true
 
 The same information is available offline in `:help iridescent-isle`.
 
-## Plugins
+## Neovim plugins
 
 Screenshots follow your GitHub theme, light or dark.
 
@@ -200,7 +220,7 @@ Other plugins that link to Neovim's standard groups pick up the colors too. If o
 
 </details>
 
-## Customization
+## Customization in Neovim
 
 Override any highlight group from a `ColorScheme` autocommand. Register it before you load the theme, and it will also apply each time you switch variant.
 
@@ -223,7 +243,7 @@ Use `:Inspect` (Neovim 0.9+) to see which groups apply under the cursor.
 
 ## Contributing
 
-Issues and pull requests are welcome. For color problems, include a screenshot, your `background` value and the output of `:Inspect`. Format Lua with [StyLua](https://github.com/JohnnyMorganz/StyLua) before you open a pull request.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

@@ -1,0 +1,26 @@
+<idea-plugin>
+  <id>ai.marooned.iridescent-isle</id>
+  <name>Iridescent Isle</name>
+  <version>0.1.0</version>
+  <vendor url="https://www.marooned.ai">marooned.ai</vendor>
+  <idea-version since-build="253"/>
+  <depends>com.intellij.modules.platform</depends>
+
+  <description><![CDATA[
+    <p>A dark and light theme built on the <a href="https://www.marooned.ai">marooned.ai</a> palette:
+    violet accents over near-black Midnight or warm Bone. It colors the whole IDE and the editor.</p>
+    <p>Choose <b>Iridescent Isle Midnight</b> or <b>Iridescent Isle Bone</b> in
+    <b>Settings | Appearance &amp; Behavior | Appearance</b>.</p>
+  ]]></description>
+
+  <change-notes><![CDATA[
+    <p>First release, with the Midnight and Bone variants.</p>
+  ]]></change-notes>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="ai.marooned.iridescent-isle.midnight" path="/themes/midnight.theme.json" targetUi="islands"/>
+    <themeProvider id="ai.marooned.iridescent-isle.bone" path="/themes/bone.theme.json" targetUi="islands"/>
+    <bundledColorScheme id="Iridescent Isle Midnight" path="/themes/midnight.xml"/>
+    <bundledColorScheme id="Iridescent Isle Bone" path="/themes/bone.xml"/>
+  </extensions>
+</idea-plugin>
