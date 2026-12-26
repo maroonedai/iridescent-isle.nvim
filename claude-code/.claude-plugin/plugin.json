@@ -1,0 +1,9 @@
+{
+  "name": "iridescent-isle",
+  "version": "0.1.0",
+  "description": "A dark and a light theme: violet accents over near-black Midnight or warm Bone",
+  "author": { "name": "marooned.ai", "url": "https://www.marooned.ai" },
+  "homepage": "https://www.marooned.ai/iridescent-isle",
+  "repository": "https://github.com/maroonedai/iridescent-isle.nvim",
+  "license": "MIT"
+}

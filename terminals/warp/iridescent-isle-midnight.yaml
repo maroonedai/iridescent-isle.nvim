@@ -1,0 +1,25 @@
+name: Iridescent Isle Midnight
+accent: "#9D8CFF"
+cursor: "#9D8CFF"
+background: "#0A0A0C"
+foreground: "#ECE8DF"
+details: darker
+terminal_colors:
+  normal:
+    black: "#1F1D26"
+    red: "#F48A94"
+    green: "#8FCFA3"
+    yellow: "#E5BE7D"
+    blue: "#85BCEB"
+    magenta: "#9D8CFF"
+    cyan: "#7FCFC6"
+    white: "#ECE8DF"
+  bright:
+    black: "#A39E94"
+    red: "#F48A94"
+    green: "#8FCFA3"
+    yellow: "#E5BE7D"
+    blue: "#85BCEB"
+    magenta: "#9D8CFF"
+    cyan: "#7FCFC6"
+    white: "#ECE8DF"

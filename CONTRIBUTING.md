@@ -6,23 +6,30 @@ Issues and pull requests are welcome. For color problems, name the editor and va
 
 The theme is `colors/iridescent-isle.lua`. Format Lua with [StyLua](https://github.com/JohnnyMorganz/StyLua) before you open a pull request.
 
-## VS Code and JetBrains
+## Every other theme
 
 Requires Node.js 22 or newer.
 
 - `palette.json` holds the colors. The Lua file has its own copy so that Neovim needs no build step. Change both together: the check fails if they differ.
-- `vscode/template.json` and `jetbrains/template.json` assign palette colors to each editor. `accent/20` means `accent` at 20% opacity, and `accent~20` means 20% `accent` mixed into the background.
+- Each `template.json` assigns palette colors to one program. The terminals reuse the terminal colors in `vscode/template.json`, and `textmate` (Codex and Muse Code) reuses its code colors. `accent/20` means `accent` at 20% opacity, and `accent~20` means 20% `accent` mixed into the background.
 
 ```sh
-node build.mjs # writes vscode/themes and jetbrains/themes
+node build.mjs # writes every theme
 node check.mjs # fails if the palettes differ or text is below 4.5:1 contrast
 (cd vscode && npx @vscode/vsce package) # builds and checks, then writes the .vsix
 (cd jetbrains && zip -r iridescent-isle.jar META-INF themes) # after a build
 ```
 
+Commit the built files in `claude-code/themes`, `textmate` and `terminals`, because people install them straight from this repository. CI fails if they are out of date. The VS Code and JetBrains themes are only built for their packages.
+
+To try the Claude Code themes, run `claude --plugin-dir claude-code`.
+
 ## Publishing
 
-Raise the version in `vscode/package.json` and `jetbrains/META-INF/plugin.xml`, add notes to `vscode/CHANGELOG.md` and `<change-notes>`, then package both as above.
+**Claude Code:** raise the version in `claude-code/.claude-plugin/plugin.json` and merge to `main`.
+
+
+**VS Code and JetBrains:** raise the version in `vscode/package.json` and `jetbrains/META-INF/plugin.xml`, add notes to `vscode/CHANGELOG.md` and `<change-notes>`, then package both as above.
 
 **VS Code:** sign in to the [publisher page](https://marketplace.visualstudio.com/manage), create the publisher `maroonedai` if it doesn't exist, and upload the `.vsix`.
 

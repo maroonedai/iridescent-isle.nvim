@@ -1,0 +1,25 @@
+name: Iridescent Isle Bone
+accent: "#5B47D6"
+cursor: "#5B47D6"
+background: "#ECE8DF"
+foreground: "#0A0A0C"
+details: lighter
+terminal_colors:
+  normal:
+    black: "#0A0A0C"
+    red: "#A31F35"
+    green: "#22613A"
+    yellow: "#944A00"
+    blue: "#1B5788"
+    magenta: "#5B47D6"
+    cyan: "#155F59"
+    white: "#D8D2C4"
+  bright:
+    black: "#575249"
+    red: "#A31F35"
+    green: "#22613A"
+    yellow: "#944A00"
+    blue: "#1B5788"
+    magenta: "#5B47D6"
+    cyan: "#155F59"
+    white: "#D8D2C4"

@@ -1,0 +1,22 @@
+{
+  "global": {
+    "background": "bg",
+    "foreground": "fg",
+    "caret": "accent",
+    "selection": "selection",
+    "lineHighlight": "raised",
+    "invisibles": "border",
+    "gutter": "bg",
+    "gutterForeground": "faint"
+  },
+  "rules": [
+    { "name": "Added lines", "scope": ["markup.inserted"], "foreground": "ok", "background": "diff_add" },
+    { "name": "Removed lines", "scope": ["markup.deleted"], "foreground": "error", "background": "diff_delete~75" },
+    { "name": "Codex accent", "scope": ["codex.accent"], "foreground": "accent" },
+    { "name": "Codex secondary", "scope": ["codex.secondary"], "foreground": "muted" },
+    { "name": "Codex info", "scope": ["codex.info"], "foreground": "info" },
+    { "name": "Codex success", "scope": ["codex.success"], "foreground": "ok" },
+    { "name": "Codex warning", "scope": ["codex.warning"], "foreground": "warn" },
+    { "name": "Codex danger", "scope": ["codex.danger"], "foreground": "error" }
+  ]
+}
