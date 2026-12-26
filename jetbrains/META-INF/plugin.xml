@@ -1,8 +1,8 @@
 <idea-plugin>
   <id>ai.marooned.iridescent-isle</id>
   <name>Iridescent Isle</name>
-  <version>0.1.0</version>
-  <vendor url="https://www.marooned.ai">marooned.ai</vendor>
+  <version>0.1.1</version>
+  <vendor url="https://www.marooned.ai/iridescent-isle">marooned.ai</vendor>
   <idea-version since-build="253"/>
   <depends>com.intellij.modules.platform</depends>
 
@@ -14,7 +14,7 @@
   ]]></description>
 
   <change-notes><![CDATA[
-    <p>First release, with the Midnight and Bone variants.</p>
+    <p>The plugin now links to the theme page.</p>
   ]]></change-notes>
 
   <extensions defaultExtensionNs="com.intellij">

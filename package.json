@@ -1,9 +1,9 @@
 {
   "name": "iridescent-isle",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Installs the Iridescent Isle theme for terminals and AI coding tools.",
   "license": "MIT",
-  "homepage": "https://www.marooned.ai",
+  "homepage": "https://www.marooned.ai/iridescent-isle",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/maroonedai/iridescent-isle.nvim.git"
