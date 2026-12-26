@@ -1,0 +1,78 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths: [package.json, vscode/package.json, jetbrains/META-INF/plugin.xml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: publish
+
+jobs:
+  npm:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: node --test cli.test.mjs
+      - name: Publish unless this version is on npm
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          [ "$(npm view "iridescent-isle@$version" version)" = "$version" ] || npm publish
+
+  vscode:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - working-directory: vscode
+        run: npx --yes @vscode/vsce@4 publish --oidc --skip-duplicate
+
+  jetbrains:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check for a new version
+        id: version
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || git diff HEAD^ HEAD -- jetbrains/META-INF/plugin.xml | grep -q '^+ *<version>'; then
+            echo new=true >> "$GITHUB_OUTPUT"
+          fi
+      - name: Package, sign and upload
+        if: steps.version.outputs.new
+        env:
+          CERTIFICATE_CHAIN: ${{ secrets.JETBRAINS_CERTIFICATE_CHAIN }}
+          PRIVATE_KEY: ${{ secrets.JETBRAINS_PRIVATE_KEY }}
+          PRIVATE_KEY_PASSWORD: ${{ secrets.JETBRAINS_KEY_PASSWORD }}
+          TOKEN: ${{ secrets.JETBRAINS_TOKEN }}
+        run: |
+          node build.mjs && node check.mjs
+          (cd jetbrains && zip -qr "$RUNNER_TEMP/unsigned.jar" META-INF themes)
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/signer.jar" https://github.com/JetBrains/marketplace-zip-signer/releases/download/0.1.45/marketplace-zip-signer-cli.jar
+          java -jar "$RUNNER_TEMP/signer.jar" sign -in "$RUNNER_TEMP/unsigned.jar" -out "$RUNNER_TEMP/iridescent-isle.jar" \
+            -cert "$CERTIFICATE_CHAIN" -key "$PRIVATE_KEY" -key-pass "$PRIVATE_KEY_PASSWORD"
+          curl -fsS --max-time 120 -H "Authorization: Bearer $TOKEN" \
+            -F xmlId=ai.marooned.iridescent-isle -F "file=@$RUNNER_TEMP/iridescent-isle.jar" \
+            https://plugins.jetbrains.com/api/updates/upload

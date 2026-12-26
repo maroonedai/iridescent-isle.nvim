@@ -27,6 +27,8 @@ To try the Claude Code themes, run `claude --plugin-dir claude-code`.
 
 ## Publishing
 
+Raise the version (and add release notes) and merge to `main`: `.github/workflows/publish.yml` publishes to npm, VS Code and JetBrains. The steps below are the manual fallback.
+
 **Claude Code:** raise the version in `claude-code/.claude-plugin/plugin.json` and merge to `main`.
 
 
