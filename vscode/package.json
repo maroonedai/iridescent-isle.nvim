@@ -2,7 +2,7 @@
   "name": "iridescent-isle",
   "displayName": "Iridescent Isle",
   "description": "Violet accents over near-black Midnight or warm Bone. The marooned.ai palette for VS Code.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "maroonedai",
   "license": "MIT",
   "icon": "icon.png",
@@ -10,7 +10,7 @@
     "color": "#0A0A0C",
     "theme": "dark"
   },
-  "homepage": "https://www.marooned.ai",
+  "homepage": "https://www.marooned.ai/iridescent-isle",
   "repository": {
     "type": "git",
     "url": "https://github.com/maroonedai/iridescent-isle.nvim.git",
