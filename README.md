@@ -8,27 +8,59 @@
 <p align="center">
   <a href="https://github.com/maroonedai/iridescent-isle.nvim/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/maroonedai/iridescent-isle.nvim/ci.yml?branch=main&style=flat-square&labelColor=141318&label=ci" alt="CI status"></a>
   <a href="https://neovim.io"><img src="https://img.shields.io/badge/Neovim-0.8%2B-8FCFA3?style=flat-square&labelColor=141318&logo=neovim&logoColor=8FCFA3" alt="Neovim 0.8 or newer"></a>
+  <a href="#vs-code"><img src="https://img.shields.io/badge/VS%20Code-1.90%2B-85BCEB?style=flat-square&labelColor=141318" alt="VS Code 1.90 or newer"></a>
+  <a href="#jetbrains-ides"><img src="https://img.shields.io/badge/JetBrains-2025.3%2B-E5BE7D?style=flat-square&labelColor=141318" alt="JetBrains IDEs 2025.3 or newer"></a>
   <a href="https://github.com/maroonedai/iridescent-isle.nvim/stargazers"><img src="https://img.shields.io/github/stars/maroonedai/iridescent-isle.nvim?style=flat-square&labelColor=141318&color=9D8CFF" alt="GitHub stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/maroonedai/iridescent-isle.nvim?style=flat-square&labelColor=141318&color=85BCEB" alt="License"></a>
 </p>
 
 <p align="center">
-  <a href="#installation">Installation</a> ·
-  <a href="#usage-in-neovim">Usage</a> ·
-  <a href="#neovim-plugins">Plugins</a> ·
-  <a href="#palette">Palette</a> ·
-  <a href="#customization-in-neovim">Customization</a>
+  <a href="#neovim">Neovim</a> ·
+  <a href="#vs-code">VS Code</a> ·
+  <a href="#jetbrains-ides">JetBrains</a> ·
+  <a href="#neovim-plugins">Neovim plugins</a> ·
+  <a href="#palette">Palette</a>
 </p>
 
 Iridescent Isle is a theme for Neovim, VS Code and JetBrains IDEs, built on the [marooned.ai](https://www.marooned.ai) palette: violet accents over near-black **Midnight** or warm **Bone**.
 
 ### Midnight
 
+**Neovim**
+
 <img src="assets/preview-dark.png" alt="Python code in Neovim with the dark variant, showing neo-tree, gitsigns, diagnostics and lualine">
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<b>VS Code</b><br><br>
+<img src="assets/vscode-midnight.png" alt="Python code in VS Code with the Midnight variant">
+</td>
+<td width="50%" valign="top">
+<b>JetBrains</b><br><br>
+<img src="assets/jetbrains-midnight.png" alt="Java code in IntelliJ IDEA with the Midnight variant">
+</td>
+</tr>
+</table>
 
 ### Bone
 
+**Neovim**
+
 <img src="assets/preview-light.png" alt="Python code in Neovim with the light variant, showing neo-tree, gitsigns, diagnostics and lualine">
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<b>VS Code</b><br><br>
+<img src="assets/vscode-bone.png" alt="Python code in VS Code with the Bone variant">
+</td>
+<td width="50%" valign="top">
+<b>JetBrains</b><br><br>
+<img src="assets/jetbrains-bone.png" alt="Java code in IntelliJ IDEA with the Bone variant">
+</td>
+</tr>
+</table>
 
 ## Features
 
@@ -87,19 +119,9 @@ Plug 'maroonedai/iridescent-isle.nvim'
 
 Not on the Marketplace yet. [Build the package](CONTRIBUTING.md#vs-code-and-jetbrains), then choose **Install from VSIX…** in the Extensions view's menu. Run **Preferences: Color Theme** to pick a variant.
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/vscode-bone.png">
-  <img src="assets/vscode-midnight.png" alt="Python code in VS Code">
-</picture>
-
 ### JetBrains IDEs
 
 Requires version 2025.3 or newer. Not on the Marketplace yet. [Build the package](CONTRIBUTING.md#vs-code-and-jetbrains), then choose **Settings | Plugins | ⚙ | Install Plugin from Disk…**. Pick a variant in **Settings | Appearance & Behavior | Appearance**.
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/jetbrains-bone.png">
-  <img src="assets/jetbrains-midnight.png" alt="Java code in IntelliJ IDEA">
-</picture>
 
 ## Usage in Neovim
 
