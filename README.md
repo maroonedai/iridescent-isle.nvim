@@ -146,29 +146,39 @@ Each tool draws on your terminal's background, so use the matching terminal them
 
 - **Claude Code:** colors of the code inside a diff.
 - **Codex:** the blue bar on the selected menu row.
+- **Muse Code:** the diff backgrounds, and the faded text of removed lines.
 - **Copilot CLI:** it has no custom themes. Its `default` theme uses your terminal's 16 colors.
 
 <table>
 <tr>
-<td width="33%" valign="top">
+<td width="50%" valign="top">
 <b>Claude Code</b><br><br>
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/claude-code-bone.png">
   <img src="assets/claude-code-midnight.png" alt="Claude Code asking to approve an edit">
 </picture>
 </td>
-<td width="33%" valign="top">
+<td width="50%" valign="top">
 <b>Codex</b><br><br>
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/codex-bone.png">
   <img src="assets/codex-midnight.png" alt="Codex asking to approve an edit">
 </picture>
 </td>
-<td width="33%" valign="top">
+</tr>
+<tr>
+<td width="50%" valign="top">
 <b>Copilot CLI</b><br><br>
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/copilot-bone.png">
   <img src="assets/copilot-midnight.png" alt="GitHub Copilot CLI asking to approve an edit">
+</picture>
+</td>
+<td width="50%" valign="top">
+<b>Muse Code</b><br><br>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/muse-code-bone.png">
+  <img src="assets/muse-code-midnight.png" alt="Muse Code showing an edit">
 </picture>
 </td>
 </tr>
