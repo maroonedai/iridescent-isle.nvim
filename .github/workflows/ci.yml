@@ -51,6 +51,16 @@ jobs:
         working-directory: vscode
         run: npx --yes @vscode/vsce@4 package
 
+  installer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Test the npx installer
+        run: node --test cli.test.mjs
+
   jetbrains:
     runs-on: ubuntu-latest
     steps:

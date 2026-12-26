@@ -127,19 +127,13 @@ Requires version 2025.3 or newer. Not on the Marketplace yet. [Build the package
 
 ### AI coding tools
 
-These themes come as ready-made files. Get them once:
-
-```sh
-git clone --depth 1 https://github.com/maroonedai/iridescent-isle.nvim ~/.iridescent-isle
-```
-
-The names below end in `midnight`. Use `bone` for the light variant.
+With Node.js 18 or newer, one command installs the theme, for example `npx iridescent-isle codex`. Add `--light` for Bone where the variant is set in a config file.
 
 | Tool | Install | Pick it |
 | --- | --- | --- |
-| [Claude Code](https://code.claude.com) | `/plugin install iridescent-isle --marketplace maroonedai/iridescent-isle.nvim` (no clone needed) | `/theme` |
-| [Codex](https://github.com/openai/codex) | `mkdir -p ~/.codex/themes && cp ~/.iridescent-isle/textmate/*.tmTheme ~/.codex/themes/` | `/theme` |
-| Muse Code | `mkdir -p ~/.config/muse/themes && cp ~/.iridescent-isle/textmate/*.tmTheme ~/.config/muse/themes/` | `/theme` |
+| [Claude Code](https://code.claude.com) | `/plugin install iridescent-isle --marketplace maroonedai/iridescent-isle.nvim` | `/theme` |
+| [Codex](https://github.com/openai/codex) | `npx iridescent-isle codex` | `/theme` |
+| Muse Code | `npx iridescent-isle muse` | `/theme` |
 
 Each tool draws on your terminal's background, so use the matching terminal theme too. What the tools don't let a theme change:
 
@@ -177,16 +171,16 @@ Each tool draws on your terminal's background, so use the matching terminal them
 
 ### Terminals
 
-Neovim, VS Code and JetBrains already color their built-in terminals. For the rest, clone the repository [as above](#ai-coding-tools), then:
+Neovim, VS Code and JetBrains already color their built-in terminals. For the rest, run the command. It copies the theme files and, where it can, edits the config.
 
-| Terminal | Setup |
-| --- | --- |
-| [Ghostty](https://ghostty.org) | `mkdir -p ~/.config/ghostty/themes && cp ~/.iridescent-isle/terminals/ghostty/* ~/.config/ghostty/themes/`, then add `theme = dark:iridescent-isle-midnight,light:iridescent-isle-bone` to its config. It follows your system's light or dark mode. |
-| [kitty](https://sw.kovidgoyal.net/kitty/) | Add `include ~/.iridescent-isle/terminals/kitty/iridescent-isle-midnight.conf` to `kitty.conf` |
-| [Alacritty](https://alacritty.org) | Add `~/.iridescent-isle/terminals/alacritty/iridescent-isle-midnight.toml` to `import` under `[general]` in `alacritty.toml` |
-| [iTerm2](https://iterm2.com) | **Settings, Profiles, Colors, Color Presets, Import**, then choose the file in `terminals/iterm2` |
-| [Warp](https://www.warp.dev) | `mkdir -p ~/.warp/themes && cp ~/.iridescent-isle/terminals/warp/* ~/.warp/themes/`, then **Settings, Appearance, Themes** |
-| [tmux](https://github.com/tmux/tmux) | Add `source-file ~/.iridescent-isle/terminals/tmux/iridescent-isle-midnight.conf` to `~/.tmux.conf` |
+| Terminal | Install | Then |
+| --- | --- | --- |
+| [Ghostty](https://ghostty.org) | `npx iridescent-isle ghostty` | Delete any old colors and reload. It follows your system's light or dark mode. |
+| [kitty](https://sw.kovidgoyal.net/kitty/) | `npx iridescent-isle kitty` | Restart kitty |
+| [Alacritty](https://alacritty.org) | `npx iridescent-isle alacritty` | Nothing. If your config already has `[general]`, it prints the line to add. |
+| [iTerm2](https://iterm2.com) | `npx iridescent-isle iterm2` | Pick it in **Settings, Profiles, Colors, Color Presets** |
+| [Warp](https://www.warp.dev) | `npx iridescent-isle warp` | Pick it in **Settings, Appearance, Themes** |
+| [tmux](https://github.com/tmux/tmux) | `npx iridescent-isle tmux` | Restart tmux |
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/tmux-bone.png">
