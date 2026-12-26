@@ -89,5 +89,25 @@ for (const variant of ['midnight', 'bone']) {
     if (own) continue;
     for (const [name, background] of Object.entries(jetbrains)) check(`JetBrains ${key} on ${name}`, color, rgb(background));
   }
+
+  // Codex and Muse Code diffs
+  const textmate = read(`textmate/iridescent-isle-${variant}.tmTheme`);
+  for (const [, background] of textmate.matchAll(/<string>markup\.(?:inserted|deleted)<\/string>\s*<key>settings<\/key>\s*<dict>(?:(?!<\/dict>)[^])*?<key>background<\/key>\s*<string>(#\w{6})/g)) {
+    for (const color of code) check(`TextMate ${color} on ${background}`, color, rgb(background));
+  }
+
+  // Claude Code draws on the terminal's background
+  const { overrides } = JSON.parse(read(`claude-code/themes/iridescent-isle-${variant}.json`));
+  for (const [name, color] of Object.entries(overrides)) {
+    if (/background|^selectionBg|^diff/i.test(name)) check(`Claude Code text on ${name}`, overrides.text, rgb(color));
+    else if (!/^(inverseText|subtle|rate_limit_empty|promptBorder)$/.test(name)) check(`Claude Code ${name}`, color, editor);
+  }
+
+  // tmux styles without their own background sit on the status line
+  const tmux = read(`terminals/tmux/iridescent-isle-${variant}.conf`);
+  const [, statusLine] = tmux.match(/status-style ".*bg=(#\w{6})/);
+  for (const [, name, foreground, , background] of tmux.matchAll(/^set -gq (\S+) "fg=(#\w{6})(,bg=(#\w{6}))?/gm)) {
+    if (!name.includes('border')) check(`tmux ${name}`, foreground, rgb(background ?? statusLine));
+  }
 }
 process.exit(failed ? 1 : 0);

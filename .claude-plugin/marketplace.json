@@ -1,0 +1,12 @@
+{
+  "name": "maroonedai",
+  "owner": { "name": "marooned.ai" },
+  "description": "Iridescent Isle themes for Claude Code",
+  "plugins": [
+    {
+      "name": "iridescent-isle",
+      "source": "./claude-code",
+      "description": "A dark and a light theme: violet accents over near-black Midnight or warm Bone"
+    }
+  ]
+}

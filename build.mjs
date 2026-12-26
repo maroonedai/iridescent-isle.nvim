@@ -116,12 +116,172 @@ function buildJetBrains(variant, color) {
   write(`jetbrains/themes/${variant.id}.xml`, jetbrainsScheme(variant, template, color));
 }
 
+function buildClaudeCode(variant, color) {
+  const overrides = mapValues(read('claude-code/template.json'), color);
+  // The palette has no orange or pink
+  const orange = mix(color('error'), color('warn'), 0.5);
+  overrides.orange_FOR_SUBAGENTS_ONLY = overrides.rainbow_orange = orange;
+  overrides.pink_FOR_SUBAGENTS_ONLY = mix(color('error'), color('accent'), 0.5);
+  // Animated text fades between a color and its shimmer
+  const shimmer = (name) => mix(overrides[name], color('fg'), 0.4);
+  for (const name of ['claude', 'warning', 'permission', 'promptBorder', 'inactive', 'fastMode']) {
+    overrides[`${name}Shimmer`] = shimmer(name);
+  }
+  for (const name of Object.keys(overrides).filter((name) => name.startsWith('rainbow_'))) {
+    overrides[`${name}_shimmer`] = shimmer(name);
+  }
+  const theme = { name: variant.label, base: variant.dark ? 'dark' : 'light', overrides };
+  write(`claude-code/themes/${variant.file}.json`, JSON.stringify(theme, null, 2) + '\n');
+}
+
+// Apple property list, for .tmTheme and .itermcolors
+const plist = (value, indent = '') => {
+  if (typeof value === 'number') return `${indent}<real>${value}</real>`;
+  if (typeof value === 'string') return `${indent}<string>${value}</string>`;
+  const inner = indent + '  ';
+  if (Array.isArray(value)) return [`${indent}<array>`, ...value.map((v) => plist(v, inner)), `${indent}</array>`].join('\n');
+  const entries = Object.entries(value).flatMap(([k, v]) => [`${inner}<key>${k}</key>`, plist(v, inner)]);
+  return [`${indent}<dict>`, ...entries, `${indent}</dict>`].join('\n');
+};
+
+const plistFile = (value) =>
+  [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">',
+    '<plist version="1.0">',
+    plist(value),
+    '</plist>',
+    '',
+  ].join('\n');
+
+// Codex and Muse Code. Code gets the same colors as in VS Code.
+function buildTextMate(variant, color) {
+  const { global, rules } = read('textmate/template.json');
+  const { tokenColors } = read('vscode/template.json');
+  const theme = {
+    name: variant.label,
+    settings: [
+      { settings: mapValues(global, color) },
+      ...[...tokenColors, ...rules].map(({ name, scope, foreground, background, fontStyle }) => ({
+        name,
+        scope: scope.join(', '),
+        settings: {
+          ...(foreground && { foreground: color(foreground) }),
+          ...(background && { background: color(background) }),
+          ...(fontStyle && { fontStyle }),
+        },
+      })),
+    ],
+  };
+  write(`textmate/${variant.file}.tmTheme`, plistFile(theme));
+}
+
+// Terminals, with the same 16 colors as the terminal in VS Code
+function buildTerminals(variant, color) {
+  const { colors } = read('vscode/template.json');
+  const names = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
+  const ansi = (prefix) => names.map((name) => color(colors[`terminal.${prefix}${name[0].toUpperCase()}${name.slice(1)}`]));
+  const [normal, bright] = [ansi('ansi'), ansi('ansiBright')];
+  const all = [...normal, ...bright];
+  const [bg, fg, cursor, selection] = ['bg', 'fg', 'accent', 'selection'].map(color);
+  const writeLines = (path, lines) => write(`terminals/${path}`, lines.join('\n') + '\n');
+
+  writeLines(`ghostty/${variant.file}`, [
+    ...all.map((value, i) => `palette = ${i}=${value}`),
+    `background = ${bg}`,
+    `foreground = ${fg}`,
+    `cursor-color = ${cursor}`,
+    `cursor-text = ${bg}`,
+    `selection-background = ${selection}`,
+    `selection-foreground = ${fg}`,
+  ]);
+
+  writeLines(`kitty/${variant.file}.conf`, [
+    `## name: ${variant.label}`,
+    '## license: MIT',
+    ...all.map((value, i) => `color${i} ${value}`),
+    `background ${bg}`,
+    `foreground ${fg}`,
+    `cursor ${cursor}`,
+    `cursor_text_color ${bg}`,
+    `selection_background ${selection}`,
+    `selection_foreground ${fg}`,
+    `url_color ${cursor}`,
+    `active_border_color ${cursor}`,
+    `inactive_border_color ${color('border')}`,
+    `active_tab_foreground ${bg}`,
+    `active_tab_background ${cursor}`,
+    `inactive_tab_foreground ${color('muted')}`,
+    `inactive_tab_background ${color('surface')}`,
+  ]);
+
+  const table = (name, entries) => [`[colors.${name}]`, ...entries.map(([key, value]) => `${key} = "${value}"`), ''];
+  write(
+    `terminals/alacritty/${variant.file}.toml`,
+    [
+      ...table('primary', [['background', bg], ['foreground', fg]]),
+      ...table('cursor', [['text', bg], ['cursor', cursor]]),
+      ...table('selection', [['text', fg], ['background', selection]]),
+      ...table('normal', names.map((name, i) => [name, normal[i]])),
+      ...table('bright', names.map((name, i) => [name, bright[i]])),
+    ].join('\n'),
+  );
+
+  const components = (hex) => ({
+    'Color Space': 'sRGB',
+    'Red Component': parseInt(hex.slice(1, 3), 16) / 255,
+    'Green Component': parseInt(hex.slice(3, 5), 16) / 255,
+    'Blue Component': parseInt(hex.slice(5, 7), 16) / 255,
+  });
+  const iterm2 = {
+    ...Object.fromEntries(all.map((value, i) => [`Ansi ${i} Color`, value])),
+    'Background Color': bg,
+    'Foreground Color': fg,
+    'Bold Color': fg,
+    'Link Color': cursor,
+    'Cursor Color': cursor,
+    'Cursor Text Color': bg,
+    'Selection Color': selection,
+    'Selected Text Color': fg,
+  };
+  write(`terminals/iterm2/${variant.file}.itermcolors`, plistFile(mapValues(iterm2, components)));
+
+  const warpColors = (values) => names.map((name, i) => `    ${name}: "${values[i]}"`);
+  writeLines(`warp/${variant.file}.yaml`, [
+    `name: ${variant.label}`,
+    `accent: "${cursor}"`,
+    `cursor: "${cursor}"`,
+    `background: "${bg}"`,
+    `foreground: "${fg}"`,
+    `details: ${variant.dark ? 'darker' : 'lighter'}`,
+    'terminal_colors:',
+    '  normal:',
+    ...warpColors(normal),
+    '  bright:',
+    ...warpColors(bright),
+  ]);
+}
+
+function buildTmux(variant, color) {
+  const style = ({ attributes, ...colors }) =>
+    [...Object.entries(colors).map(([key, value]) => `${key}=${color(value)}`), attributes].filter(Boolean).join(',');
+  // -q skips options that an older tmux doesn't have
+  const options = Object.entries(read('terminals/tmux/template.json')).map(
+    ([name, value]) => `set -gq ${name} "${typeof value === 'string' ? color(value) : style(value)}"`,
+  );
+  write(`terminals/tmux/${variant.file}.conf`, options.join('\n') + '\n');
+}
+
 const palettes = read('palette.json');
 for (const variant of [
-  { id: 'midnight', label: 'Iridescent Isle Midnight', dark: true },
-  { id: 'bone', label: 'Iridescent Isle Bone', dark: false },
+  { id: 'midnight', file: 'iridescent-isle-midnight', label: 'Iridescent Isle Midnight', dark: true },
+  { id: 'bone', file: 'iridescent-isle-bone', label: 'Iridescent Isle Bone', dark: false },
 ]) {
   const color = resolver(palettes[variant.id]);
   buildVSCode(variant, color);
   buildJetBrains(variant, color);
+  buildClaudeCode(variant, color);
+  buildTextMate(variant, color);
+  buildTerminals(variant, color);
+  buildTmux(variant, color);
 }

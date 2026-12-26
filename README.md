@@ -1,7 +1,7 @@
 <h1 align="center">
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
-  <img src="assets/banner-dark.png" alt="Iridescent Isle: a dark and light theme for Neovim, VS Code and JetBrains">
+  <img src="assets/banner-dark.png" alt="Iridescent Isle: a dark and light theme for editors, terminals and AI tools">
 </picture>
 </h1>
 
@@ -18,11 +18,13 @@
   <a href="#neovim">Neovim</a> ·
   <a href="#vs-code">VS Code</a> ·
   <a href="#jetbrains-ides">JetBrains</a> ·
+  <a href="#ai-coding-tools">AI tools</a> ·
+  <a href="#terminals">Terminals</a> ·
   <a href="#neovim-plugins">Neovim plugins</a> ·
   <a href="#palette">Palette</a>
 </p>
 
-Iridescent Isle is a theme for Neovim, VS Code and JetBrains IDEs, built on the [marooned.ai](https://www.marooned.ai) palette: violet accents over near-black **Midnight** or warm **Bone**.
+Iridescent Isle is a theme for your editor, your terminal and your AI coding tools, built on the [marooned.ai](https://www.marooned.ai) palette: violet accents over near-black **Midnight** or warm **Bone**.
 
 ### Midnight
 
@@ -117,11 +119,88 @@ Plug 'maroonedai/iridescent-isle.nvim'
 
 ### VS Code
 
-Not on the Marketplace yet. [Build the package](CONTRIBUTING.md#vs-code-and-jetbrains), then choose **Install from VSIX…** in the Extensions view's menu. Run **Preferences: Color Theme** to pick a variant.
+Not on the Marketplace yet. [Build the package](CONTRIBUTING.md#every-other-theme), then choose **Install from VSIX…** in the Extensions view's menu. Run **Preferences: Color Theme** to pick a variant.
 
 ### JetBrains IDEs
 
-Requires version 2025.3 or newer. Not on the Marketplace yet. [Build the package](CONTRIBUTING.md#vs-code-and-jetbrains), then choose **Settings | Plugins | ⚙ | Install Plugin from Disk…**. Pick a variant in **Settings | Appearance & Behavior | Appearance**.
+Requires version 2025.3 or newer. Not on the Marketplace yet. [Build the package](CONTRIBUTING.md#every-other-theme), then choose **Settings | Plugins | ⚙ | Install Plugin from Disk…**. Pick a variant in **Settings | Appearance & Behavior | Appearance**.
+
+### AI coding tools
+
+These themes come as ready-made files. Get them once:
+
+```sh
+git clone --depth 1 https://github.com/maroonedai/iridescent-isle.nvim ~/.iridescent-isle
+```
+
+The names below end in `midnight`. Use `bone` for the light variant.
+
+| Tool | Install | Pick it |
+| --- | --- | --- |
+| [Claude Code](https://code.claude.com) | `/plugin install iridescent-isle --marketplace maroonedai/iridescent-isle.nvim` (no clone needed) | `/theme` |
+| [Codex](https://github.com/openai/codex) | `mkdir -p ~/.codex/themes && cp ~/.iridescent-isle/textmate/*.tmTheme ~/.codex/themes/` | `/theme` |
+| Muse Code | `mkdir -p ~/.config/muse/themes && cp ~/.iridescent-isle/textmate/*.tmTheme ~/.config/muse/themes/` | `/theme` |
+| [GitHub Copilot CLI](https://github.com/github/copilot-cli) | Set your [terminal's theme](#terminals) | `/settings theme default` |
+
+Each tool draws on your terminal's background, so use the matching terminal theme too. What the tools don't let a theme change:
+
+- **Claude Code:** colors of the code inside a diff.
+- **Codex:** the blue bar on the selected menu row.
+- **Muse Code:** the diff backgrounds, and the faded text of removed lines.
+- **Copilot CLI:** it has no custom themes. Its `default` theme uses your terminal's 16 colors.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<b>Claude Code</b><br><br>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/claude-code-bone.png">
+  <img src="assets/claude-code-midnight.png" alt="Claude Code asking to approve an edit">
+</picture>
+</td>
+<td width="50%" valign="top">
+<b>Codex</b><br><br>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/codex-bone.png">
+  <img src="assets/codex-midnight.png" alt="Codex asking to approve an edit">
+</picture>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<b>Copilot CLI</b><br><br>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/copilot-bone.png">
+  <img src="assets/copilot-midnight.png" alt="GitHub Copilot CLI asking to approve an edit">
+</picture>
+</td>
+<td width="50%" valign="top">
+<b>Muse Code</b><br><br>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/muse-code-bone.png">
+  <img src="assets/muse-code-midnight.png" alt="Muse Code showing an edit">
+</picture>
+</td>
+</tr>
+</table>
+
+### Terminals
+
+Neovim, VS Code and JetBrains already color their built-in terminals. For the rest, clone the repository [as above](#ai-coding-tools), then:
+
+| Terminal | Setup |
+| --- | --- |
+| [Ghostty](https://ghostty.org) | `mkdir -p ~/.config/ghostty/themes && cp ~/.iridescent-isle/terminals/ghostty/* ~/.config/ghostty/themes/`, then add `theme = dark:iridescent-isle-midnight,light:iridescent-isle-bone` to its config. It follows your system's light or dark mode. |
+| [kitty](https://sw.kovidgoyal.net/kitty/) | Add `include ~/.iridescent-isle/terminals/kitty/iridescent-isle-midnight.conf` to `kitty.conf` |
+| [Alacritty](https://alacritty.org) | Add `~/.iridescent-isle/terminals/alacritty/iridescent-isle-midnight.toml` to `import` under `[general]` in `alacritty.toml` |
+| [iTerm2](https://iterm2.com) | **Settings, Profiles, Colors, Color Presets, Import**, then choose the file in `terminals/iterm2` |
+| [Warp](https://www.warp.dev) | `mkdir -p ~/.warp/themes && cp ~/.iridescent-isle/terminals/warp/* ~/.warp/themes/`, then **Settings, Appearance, Themes** |
+| [tmux](https://github.com/tmux/tmux) | Add `source-file ~/.iridescent-isle/terminals/tmux/iridescent-isle-midnight.conf` to `~/.tmux.conf` |
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/tmux-bone.png">
+  <img src="assets/tmux-midnight.png" alt="tmux in kitty with a diff, a Git log and a file list">
+</picture>
 
 ## Usage in Neovim
 

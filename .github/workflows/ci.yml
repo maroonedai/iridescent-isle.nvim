@@ -60,6 +60,8 @@ jobs:
           node-version: 22
       - name: Build and check
         run: node build.mjs && node check.mjs
+      - name: Generated themes are committed
+        run: git status --porcelain && test -z "$(git status --porcelain)"
       - name: Package
         working-directory: jetbrains
         run: zip -r iridescent-isle.jar META-INF themes
