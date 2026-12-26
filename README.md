@@ -140,14 +140,12 @@ The names below end in `midnight`. Use `bone` for the light variant.
 | [Claude Code](https://code.claude.com) | `/plugin install iridescent-isle --marketplace maroonedai/iridescent-isle.nvim` (no clone needed) | `/theme` |
 | [Codex](https://github.com/openai/codex) | `mkdir -p ~/.codex/themes && cp ~/.iridescent-isle/textmate/*.tmTheme ~/.codex/themes/` | `/theme` |
 | Muse Code | `mkdir -p ~/.config/muse/themes && cp ~/.iridescent-isle/textmate/*.tmTheme ~/.config/muse/themes/` | `/theme` |
-| [GitHub Copilot CLI](https://github.com/github/copilot-cli) | Set your [terminal's theme](#terminals) | `/settings theme default` |
 
 Each tool draws on your terminal's background, so use the matching terminal theme too. What the tools don't let a theme change:
 
 - **Claude Code:** colors of the code inside a diff.
 - **Codex:** the blue bar on the selected menu row.
 - **Muse Code:** the diff backgrounds, and the faded text of removed lines.
-- **Copilot CLI:** it has no custom themes. Its `default` theme uses your terminal's 16 colors.
 
 <table>
 <tr>
@@ -167,13 +165,6 @@ Each tool draws on your terminal's background, so use the matching terminal them
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<b>Copilot CLI</b><br><br>
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/copilot-bone.png">
-  <img src="assets/copilot-midnight.png" alt="GitHub Copilot CLI asking to approve an edit">
-</picture>
-</td>
 <td width="50%" valign="top">
 <b>Muse Code</b><br><br>
 <picture>
